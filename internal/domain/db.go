@@ -33,7 +33,7 @@ func InitDB() (*gorm.DB, error) {
 		log.Fatalf("Connection to database failed : %v", err)
 	}
 
-	err = db.AutoMigrate(&Student{})
+	err = db.AutoMigrate(&Student{}, &Grade{}, &Subject{})
 
 	if err != nil {
 		log.Fatalf("Migration failed : %v", err)

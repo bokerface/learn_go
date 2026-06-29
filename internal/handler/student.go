@@ -24,10 +24,10 @@ func (h *StudentHandler) HandleStoreScore(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	if student.Name == "" || student.Score < 0 || student.Score > 100 {
-		http.Error(w, "Invalid student data", http.StatusBadRequest)
-		return
-	}
+	// if student.Name == "" || student.Score < 0 || student.Score > 100 {
+	// 	http.Error(w, "Invalid student data", http.StatusBadRequest)
+	// 	return
+	// }
 
 	err = h.Service.RegisterStudent(&student)
 	if err != nil {
@@ -35,7 +35,8 @@ func (h *StudentHandler) HandleStoreScore(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	fmt.Printf("Success %s dengan nilai %d\n", student.Name, student.Score)
+	// fmt.Printf("Success %s dengan nilai %d\n", student.Name, student.Score)
+	fmt.Printf("Success %s dengan nilai %d\n", student.Name)
 	w.WriteHeader(http.StatusCreated)
 	w.Write([]byte("received by backend"))
 }
